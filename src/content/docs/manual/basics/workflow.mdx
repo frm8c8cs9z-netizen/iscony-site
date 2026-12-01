@@ -1,0 +1,62 @@
+---
+title: 大会運営の流れ
+description: 準備から当日、大会後までの作業の流れをまとめます。
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+Isconyでの大会運営は、大きく「準備」「当日」「大会後」の3つに分かれます。
+
+## 準備
+
+<Steps>
+
+1. **大会を作る**
+
+   [大会を作成](/manual/prepare/tournament-and-categories/)し、大会設定を確認します。前回の大会があれば、[大会複製](/manual/prepare/tournament-and-categories/#大会を複製する)で構成をコピーできます。
+
+2. **CSVを用意して取り込む**
+
+   大会側で作った名簿・組み合わせ表・進行表を、ダウンロードしたひな形に合わせてCSVにします。[大会バックアップ](/manual/safety/backup/)を保存し、[参加者 → Stage枠 → 試合進行](/manual/prepare/csv-import/)の順に取り込みます。カテゴリは参加者CSVから作られます。
+
+3. **取り込んだ内容を画面で確かめて直す**
+
+   [カテゴリ・参加者名簿](/manual/prepare/participants/)、[Stageと枠の配置](/manual/prepare/stages/)、[日程・コート・試合順と審判](/manual/prepare/schedule/)を手元の表と照らし合わせます。画面で不足を補い、審判重複チェックも行います。
+
+4. **大会設定と一般公開を確認する**
+
+   [大会設定](/manual/prepare/settings-and-publish/)で表示を確かめ、一般公開を設定して公開URLを案内します。
+
+5. **スコアシートと掲示用の表を印刷する**
+
+   当日使う[スコアシートや掲示用の表](/manual/prepare/score-sheets/)を印刷します。組み合わせを配ったら、[組み合わせを確定](/manual/prepare/stages/#組み合わせ確定)しておきます。
+
+</Steps>
+
+## 当日
+
+<Steps>
+
+1. **試合を探して結果を入れる**
+
+   ロゴの下の「[試合選択](/manual/day-of/entrances/#試合選択)」「[QR/キー検索](/manual/day-of/entrances/#qrキー検索)」「[進行表](/manual/day-of/schedule-board/)」から試合を開き、[結果を入力](/manual/day-of/result-input/)します。
+
+2. **進み具合を見て調整する**
+
+   進行表で試合の移動や審判の変更を行います。
+
+3. **次のStageへ進める**
+
+   リーグの順位が決まると、[次のStageの枠へ自動で反映](/manual/day-of/advancement/)されます。同率などで自動で決まらない順位は手で入れます。
+
+4. **変更に対応する**
+
+   [選手変更や当日の追加](/manual/day-of/changes/)、[棄権・リタイア](/manual/day-of/retirement/)に対応します。
+
+</Steps>
+
+## 大会後
+
+- 結果は公開画面にそのまま残ります。
+- [大会バックアップ](/manual/safety/backup/)をダウンロードしておくと、大会を丸ごと保存できます。
+- 次回の大会は、この大会を複製して始められます。

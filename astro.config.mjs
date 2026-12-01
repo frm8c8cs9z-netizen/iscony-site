@@ -17,8 +17,8 @@ export default defineConfig({
 					label: '紹介',
 					items: [
 						{ label: 'はじめに', slug: 'about/introduction' },
-						{ label: 'Isconyでできること', slug: 'about/features' },
 						{ label: 'ご利用にあたって', slug: 'about/terms' },
+						{ label: 'Isconyでできること', slug: 'about/features' },
 					],
 				},
 				{
@@ -27,20 +27,20 @@ export default defineConfig({
 						{
 							label: 'Isconyの基本',
 							items: [
-								{ label: '基本の考え方', slug: 'manual/guide/concepts' },
-								{ label: '大会運営の流れ', slug: 'manual/guide/workflow' },
+								{ label: '基本の考え方', slug: 'manual/basics/concepts' },
+								{ label: '大会運営の流れ', slug: 'manual/basics/workflow' },
 							],
 						},
 						{
 							label: '大会の前',
 							items: [
-								{ label: '大会とカテゴリを作る', slug: 'manual/prepare/tournament-and-categories' },
-								{ label: '参加者名簿', slug: 'manual/prepare/participants' },
-								{ label: 'Stage(リーグ・トーナメント)', slug: 'manual/prepare/stages' },
-								{ label: '日程・コート・配置', slug: 'manual/prepare/schedule' },
-								{ label: 'CSVでまとめて取り込む', slug: 'manual/prepare/csv-import' },
+								{ label: '大会を作る', slug: 'manual/prepare/tournament-and-categories' },
+								{ label: 'CSVで大会の構成を取り込む', slug: 'manual/prepare/csv-import' },
+								{ label: 'カテゴリ・参加者名簿を確かめる', slug: 'manual/prepare/participants' },
+								{ label: 'Stageと枠の配置を確かめる', slug: 'manual/prepare/stages' },
+								{ label: '日程・コート・試合順を確かめる', slug: 'manual/prepare/schedule' },
 								{ label: '大会設定と一般公開', slug: 'manual/prepare/settings-and-publish' },
-								{ label: '採点票と印刷', slug: 'manual/prepare/score-sheets' },
+								{ label: 'スコアシートと印刷', slug: 'manual/prepare/score-sheets' },
 							],
 						},
 						{
@@ -52,7 +52,7 @@ export default defineConfig({
 								{ label: '次のStageへの反映', slug: 'manual/day-of/advancement' },
 								{ label: '選手変更・当日の追加', slug: 'manual/day-of/changes' },
 								{ label: '棄権・リタイア・追加対戦', slug: 'manual/day-of/retirement' },
-								{ label: '公開画面の見方', slug: 'manual/public/viewing' },
+								{ label: '公開画面の見方', slug: 'manual/day-of/public-view' },
 							],
 						},
 						{
