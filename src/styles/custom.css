@@ -1,0 +1,11 @@
+/* iscony のアクセントカラー(コートの緑) */
+:root {
+	--sl-color-accent-low: #0b2e1f;
+	--sl-color-accent: #1f8a5b;
+	--sl-color-accent-high: #b8ecd0;
+}
+:root[data-theme='light'] {
+	--sl-color-accent-low: #d3f3e2;
+	--sl-color-accent: #17734b;
+	--sl-color-accent-high: #0c3d27;
+}

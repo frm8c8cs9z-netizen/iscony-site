@@ -1,0 +1,42 @@
+---
+title: iscony
+description: ソフトテニス大会の準備から当日運営、結果の公開までをひとつにまとめる運営システム
+template: splash
+hero:
+  tagline: ソフトテニス大会の準備から当日の進行、結果の公開まで。本部の作業をひとつの画面にまとめる大会運営システムです。
+  actions:
+    - text: isconyとは
+      link: /guide/what-is-iscony/
+      icon: right-arrow
+    - text: 大会運営の流れを見る
+      link: /guide/workflow/
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+## できること
+
+<CardGrid stagger>
+	<Card title="リーグもトーナメントも" icon="list-format">
+		予選リーグから決勝トーナメントまで、カテゴリごとに段階(Stage)を組み立てられます。順位が決まると、次の段階の枠へ自動で入ります。
+	</Card>
+	<Card title="採点票のQRから結果入力" icon="document">
+		採点票PDFにQRとキーを印刷。本部はQRを読むか、キーを打つだけで、その試合の結果入力へ進めます。
+	</Card>
+	<Card title="進行表で当日をまとめて見る" icon="seti:pipeline">
+		コート×試合順のマップで、試合の進み具合を一目で確認。結果入力、試合の移動、審判の指定もここから行えます。
+	</Card>
+	<Card title="参加者へそのまま公開" icon="laptop">
+		リーグ表・トーナメント表・試合進行を一般向けURLで公開。スマホでは「今」と「次」の試合が見やすい表示になります。
+	</Card>
+</CardGrid>
+
+## 使い方を読む
+
+<CardGrid>
+	<LinkCard title="大会の準備" description="カテゴリ、参加者名簿、Stage、日程・コートの作り方" href="/prepare/tournament-and-categories/" />
+	<LinkCard title="当日の運営" description="試合選択・QR/キー検索・進行表を使った結果入力の流れ" href="/day-of/entrances/" />
+	<LinkCard title="公開画面の見方" description="選手・保護者・観覧者向けの画面の案内" href="/public/viewing/" />
+	<LinkCard title="もしものとき" description="入力ミスや操作ミスから戻すためのスナップショットとバックアップ" href="/safety/backup/" />
+</CardGrid>
