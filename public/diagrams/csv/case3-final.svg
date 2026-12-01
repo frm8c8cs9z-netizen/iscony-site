@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="210" viewBox="0 0 480 210" role="img" aria-labelledby="title">
+<title id="title">本戦の上半分と下半分の勝者で決勝</title>
+<style>text{font-family:system-ui,"Noto Sans JP",sans-serif;font-size:20px;fill:#172b3a} .small{font-size:16px} .heading{font-weight:700} .line{stroke:#536879;stroke-width:2;fill:none}</style>
+<rect width="100%" height="100%" rx="12" fill="#fff"/>
+<text x="20" y="36" class="heading">上半分・下半分の勝者で決勝</text><text x="20" y="95" class="">上半分の勝者</text><text x="20" y="175" class="">下半分の勝者</text><path class="line" d="M200 90 H240 V170 H200 M240 130 H340"/><text x="270" y="115" class="small">決勝</text><text x="350" y="137" class="">優勝</text>
+</svg>

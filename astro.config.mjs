@@ -44,6 +44,15 @@ export default defineConfig({
 							],
 						},
 						{
+							label: 'CSVの書き方',
+							items: [
+								{ label: 'Stage枠CSVの考え方', slug: 'manual/csv/stage-slots' },
+								{ label: 'ケース1: 予選リーグだけ', slug: 'manual/csv/case1-league' },
+								{ label: 'ケース2: 予選リーグ → 決勝トーナメント', slug: 'manual/csv/case2-league-to-tournament' },
+								{ label: 'ケース3: トーナメントだけ(シードは自動)', slug: 'manual/csv/case3-tournament' },
+							],
+						},
+						{
 							label: '大会の当日',
 							items: [
 								{ label: '当日の入口', slug: 'manual/day-of/entrances' },
