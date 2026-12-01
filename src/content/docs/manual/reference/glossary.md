@@ -1,6 +1,6 @@
 ---
 title: 用語集
-description: isconyの画面に出てくる言葉の意味です。
+description: Isconyの画面に出てくる言葉の意味です。
 ---
 
 | 用語 | 意味 |
