@@ -1,0 +1,112 @@
+---
+import { readFile } from 'node:fs/promises';
+import { slotGroups, parseCsv, columnLetter } from './sheet-data.mjs';
+
+interface Props {
+  /** File name within public/samples/. */
+  sample: string;
+  caption: string;
+  /** Group IDs 1–8; omitted means all groups are shown normally. */
+  highlight?: number[];
+  /** Inclusive CSV row ranges; header (row 1) is always shown. */
+  rowRanges?: [number, number][];
+  /** Mark columns empty across the entire CSV, regardless of row ranges. */
+  markUnused?: boolean;
+}
+const { sample, caption, highlight, rowRanges, markUnused = true } = Astro.props;
+if (!/^[\w-]+\.csv$/.test(sample)) throw new Error('Invalid sample file name');
+const rows = parseCsv(await readFile(new URL(`../../public/samples/${sample}`, import.meta.url), 'utf8'));
+const [headers, ...data] = rows;
+const columns = headers.map((name, index) => {
+  const group = slotGroups.find((g) => g.columns.includes(name));
+  if (!group) throw new Error(`Unknown Stage slot column: ${name}`);
+  return { name, index, group, unused: markUnused && data.every((row) => row[index] === '') };
+});
+// Derive contiguous bands from actual CSV order, even if that order changes.
+const bands: { group: typeof slotGroups[number]; count: number }[] = [];
+for (const col of columns) {
+  const last = bands.at(-1);
+  if (last?.group.id === col.group.id) last.count++;
+  else bands.push({ group: col.group, count: 1 });
+}
+const visible: (number | null)[] = [];
+let omitted = false;
+for (let i = 1; i < rows.length; i++) {
+  const show = !rowRanges || rowRanges.some(([start, end]) => i + 1 >= start && i + 1 <= end);
+  if (show) { visible.push(i); omitted = false; }
+  else if (!omitted) { visible.push(null); omitted = true; }
+}
+const dim = (id: number) => highlight !== undefined && !highlight.includes(id);
+const cellClass = (col: typeof columns[number]) => ({ unused: col.unused, muted: dim(col.group.id) });
+---
+<figure class="sheet-view" data-sample={sample}>
+  <figcaption>{caption}</figcaption>
+  <p class="legend">1行目はCSVの見出しです。{markUnused && '灰色で「使わない列」と表示した列は、このCSVの全データ行が空欄です。'}表の中を横にスクロールできます。</p>
+  <div class="scroll" tabindex="0" role="region" aria-label={`${caption} (横スクロール)`}>
+    <table>
+      <caption class="sr-only">{caption}</caption>
+      <thead>
+        <tr class="bands"><td></td>{bands.map(({group, count}) => <th colspan={count} scope="colgroup" data-group={group.id} class:list={{ muted: dim(group.id) }}>{group.label}</th>)}</tr>
+        <tr class="letters"><td></td>{columns.map((col) => <th scope="col" data-group={col.group.id} class:list={cellClass(col)}>{columnLetter(col.index)}</th>)}</tr>
+        <tr><th scope="row" class="row-number">1</th>{columns.map((col) => <th scope="col" data-group={col.group.id} class:list={cellClass(col)}>{col.name}{col.unused && <small>使わない列</small>}</th>)}</tr>
+      </thead>
+      <tbody>{visible.map((rowIndex) => rowIndex === null
+        ? <tr class="omitted"><th scope="row">…</th><td colspan={headers.length}>… (行を省略)</td></tr>
+        : <tr data-csv-row={rowIndex + 1}><th scope="row" class="row-number">{rowIndex + 1}</th>{columns.map((col) => <td data-group={col.group.id} class:list={cellClass(col)}>{rows[rowIndex][col.index]}</td>)}</tr>
+      )}</tbody>
+    </table>
+  </div>
+</figure>
+
+<style>
+  .sheet-view {
+    --sheet-grid: var(--sl-color-gray-4);
+    --sheet-ink: var(--sl-color-white);
+    --sheet-base: var(--sl-color-bg);
+    --sheet-axis: var(--sl-color-gray-6);
+    --sheet-unused: var(--sl-color-gray-6);
+    --sheet-1: #253e58;
+    --sheet-2: #24483c;
+    --sheet-3: #49365d;
+    --sheet-4: #573d26;
+    --sheet-5: #244b54;
+    --sheet-6: #484a23;
+    --sheet-7: #563346;
+    --sheet-8: #3c4059;
+    width: 100%; max-width: 100%; min-width: 0; margin: 1.5rem 0;
+    contain: inline-size;
+    color: var(--sheet-ink);
+  }
+  :global([data-theme='light']) .sheet-view {
+    --sheet-1: #e2efff;
+    --sheet-2: #e1f3e9;
+    --sheet-3: #f0e7fb;
+    --sheet-4: #fff0df;
+    --sheet-5: #dff3f7;
+    --sheet-6: #f4f3d9;
+    --sheet-7: #fbe5ef;
+    --sheet-8: #e9eafa;
+  }
+  figcaption { font-weight: 700; }
+  .legend { font-size: 0.85rem; margin: 0.5rem 0; }
+  .scroll { width: 100%; max-width: 100%; overflow-x: auto; border: 1px solid var(--sheet-grid); border-radius: 0.25rem; }
+  .scroll:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
+  table { display: table; width: max-content; min-width: 100%; border-collapse: collapse; margin: 0; font-size: 0.85rem; line-height: 1.5; }
+  tr { border: 0; }
+  th, td { border: 1px solid var(--sheet-grid); padding: 0.45rem 0.65rem; white-space: pre; color: var(--sheet-ink); background: var(--sheet-base); text-align: left; }
+  [data-group='1'] { --group-color: var(--sheet-1); }
+  [data-group='2'] { --group-color: var(--sheet-2); }
+  [data-group='3'] { --group-color: var(--sheet-3); }
+  [data-group='4'] { --group-color: var(--sheet-4); }
+  [data-group='5'] { --group-color: var(--sheet-5); }
+  [data-group='6'] { --group-color: var(--sheet-6); }
+  [data-group='7'] { --group-color: var(--sheet-7); }
+  [data-group='8'] { --group-color: var(--sheet-8); }
+  [data-group] { background: var(--group-color); }
+  .muted { background: color-mix(in srgb, var(--group-color) 25%, var(--sheet-base)); color: color-mix(in srgb, var(--sheet-ink) 65%, var(--sheet-base)); }
+  .unused { background: var(--sheet-unused); color: var(--sl-color-gray-2); }
+  small { display: block; font-weight: 400; font-size: 0.75rem; }
+  .letters th, .row-number, .omitted th { text-align: center; }
+  .row-number, .bands > td, .letters > td, .omitted th { background: var(--sheet-axis); }
+  .omitted td { color: var(--sl-color-gray-2); }
+</style>
