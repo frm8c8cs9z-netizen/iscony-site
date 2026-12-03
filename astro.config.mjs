@@ -13,6 +13,7 @@ export default defineConfig({
 				root: { label: '日本語', lang: 'ja' },
 			},
 			customCss: ['./src/styles/custom.css'],
+			components: { Hero: './src/components/Hero.astro' },
 			sidebar: [
 				{
 					label: '紹介',
