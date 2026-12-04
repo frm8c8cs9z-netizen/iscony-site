@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="920" viewBox="0 0 640 920" role="img" aria-labelledby="title desc">
+<title id="title">例: 10組・開始回戦を指定のマッチコード</title>
+<desc id="desc">左から右へ勝ち上がる表。各回戦の上から順に採番。青の実線はMの実際の試合、茶色の破線はSの試合なし(不戦)。</desc>
+<style>text{font-family:system-ui,"Noto Sans JP",sans-serif;font-size:22px;fill:#172b3a}.small{font-size:18px}.empty{fill:#536879}.m{stroke:#315f89;stroke-width:2;fill:none}.s{stroke:#8c6024;stroke-width:2;stroke-dasharray:6 4;fill:none}.code{font-weight:700;text-anchor:middle}</style>
+<rect width="640" height="920" rx="12" fill="#fff"/>
+<text x="24" y="36">例: 10組・開始回戦を指定</text>
+<path d="M24 64 H58" class="m"/><text x="68" y="70" class="small">M: 実際の試合</text>
+<path d="M282 64 H316" class="s"/><text x="326" y="70" class="small">S: 試合なし(不戦)</text>
+<text x="224" y="116" text-anchor="middle" class="small">1回戦</text>
+<text x="334" y="116" text-anchor="middle" class="small">2回戦</text>
+<text x="444" y="116" text-anchor="middle" class="small">3回戦</text>
+<text x="554" y="116" text-anchor="middle" class="small">決勝</text>
+<text x="24" y="163" class="small">組A</text>
+<text x="24" y="207" class="small empty">空き</text>
+<text x="24" y="251" class="small empty">空き</text>
+<text x="24" y="295" class="small empty">空き</text>
+<text x="24" y="339" class="small">組B</text>
+<text x="24" y="383" class="small">組C</text>
+<text x="24" y="427" class="small empty">空き</text>
+<text x="24" y="471" class="small">組D</text>
+<text x="24" y="515" class="small">組E</text>
+<text x="24" y="559" class="small empty">空き</text>
+<text x="24" y="603" class="small">組F</text>
+<text x="24" y="647" class="small">組G</text>
+<text x="24" y="691" class="small">組H</text>
+<text x="24" y="735" class="small empty">空き</text>
+<text x="24" y="779" class="small">組I</text>
+<text x="24" y="823" class="small">組J</text>
+<path d="M104 156 H224 V200 H104" class="s"/>
+<rect x="195" y="162.0" width="58" height="32" rx="7" style="fill:#fff2df" class="s"/>
+<text x="224" y="185.0" class="code">S1</text>
+<path d="M104 244 H224 V288 H104" class="s"/>
+<rect x="195" y="250.0" width="58" height="32" rx="7" style="fill:#fff2df" class="s"/>
+<text x="224" y="273.0" class="code">S2</text>
+<path d="M104 332 H224 V376 H104" class="m"/>
+<rect x="195" y="338.0" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="224" y="361.0" class="code">M1</text>
+<path d="M104 420 H224 V464 H104" class="s"/>
+<rect x="195" y="426.0" width="58" height="32" rx="7" style="fill:#fff2df" class="s"/>
+<text x="224" y="449.0" class="code">S3</text>
+<path d="M104 508 H224 V552 H104" class="s"/>
+<rect x="195" y="514.0" width="58" height="32" rx="7" style="fill:#fff2df" class="s"/>
+<text x="224" y="537.0" class="code">S4</text>
+<path d="M104 596 H224 V640 H104" class="m"/>
+<rect x="195" y="602.0" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="224" y="625.0" class="code">M2</text>
+<path d="M104 684 H224 V728 H104" class="s"/>
+<rect x="195" y="690.0" width="58" height="32" rx="7" style="fill:#fff2df" class="s"/>
+<text x="224" y="713.0" class="code">S5</text>
+<path d="M104 772 H224 V816 H104" class="m"/>
+<rect x="195" y="778.0" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="224" y="801.0" class="code">M3</text>
+<path d="M253 178.0 H334 V266.0 H253" class="s"/>
+<rect x="305" y="206.0" width="58" height="32" rx="7" style="fill:#fff2df" class="s"/>
+<text x="334" y="229.0" class="code">S6</text>
+<path d="M253 354.0 H334 V442.0 H253" class="m"/>
+<rect x="305" y="382.0" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="334" y="405.0" class="code">M4</text>
+<path d="M253 530.0 H334 V618.0 H253" class="m"/>
+<rect x="305" y="558.0" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="334" y="581.0" class="code">M5</text>
+<path d="M253 706.0 H334 V794.0 H253" class="m"/>
+<rect x="305" y="734.0" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="334" y="757.0" class="code">M6</text>
+<path d="M363 222.0 H444 V398.0 H363" class="m"/>
+<rect x="415" y="294.0" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="444" y="317.0" class="code">M7</text>
+<path d="M363 574.0 H444 V750.0 H363" class="m"/>
+<rect x="415" y="646.0" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="444" y="669.0" class="code">M8</text>
+<path d="M473 310.0 H554 V662.0 H473" class="m"/>
+<rect x="525" y="470.0" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="554" y="493.0" class="code">M9</text>
+<text x="24" y="894" class="small">組A〜Jは例の呼び名 / Sも説明のため表示</text>
+</svg>

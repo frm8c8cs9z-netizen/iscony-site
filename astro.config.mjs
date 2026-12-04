@@ -38,6 +38,7 @@ export default defineConfig({
 							items: [
 								{ label: '全体像: 参加者・Stage・試合進行', slug: 'manual/build/overview' },
 								{ label: 'Stageの考え方', slug: 'manual/build/stages' },
+								{ label: 'トーナメントのマッチコード', slug: 'manual/build/match-codes' },
 							],
 						},
 						{
