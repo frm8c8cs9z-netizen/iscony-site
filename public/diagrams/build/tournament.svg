@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="186" viewBox="0 0 640 186" role="img" aria-labelledby="title">
+<title id="title">トーナメントのみ、標準配置を使う例</title>
+<style>text{font-family:system-ui,"Noto Sans JP",sans-serif;font-size:22px;fill:#172b3a} .small{font-size:18px} .line{stroke:#536879;stroke-width:2;fill:none}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#536879"/></marker></defs>
+<rect width="640" height="186" rx="12" fill="#fff"/>
+<text x="24" y="36">例: Stageは1つ / 標準のシード配置</text><rect x="24" y="60" width="592" height="102" rx="8" fill="#eaf3ff" stroke="#91a7b8"/><text x="40" y="91">本戦 (トーナメント): 10組</text><text x="40" y="120">6組は2回戦から登場</text>
+</svg>

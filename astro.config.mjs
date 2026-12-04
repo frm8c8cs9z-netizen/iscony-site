@@ -34,6 +34,13 @@ export default defineConfig({
 							],
 						},
 						{
+							label: '大会の組み立て方',
+							items: [
+								{ label: '全体像: 参加者・Stage・試合進行', slug: 'manual/build/overview' },
+								{ label: 'Stageの考え方', slug: 'manual/build/stages' },
+							],
+						},
+						{
 							label: '大会の前',
 							items: [
 								{ label: '大会を作る', slug: 'manual/prepare/tournament-and-categories' },

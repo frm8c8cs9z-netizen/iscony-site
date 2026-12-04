@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="310" viewBox="0 0 640 310" role="img" aria-labelledby="title">
+<title id="title">予選から順位別リーグと下位トーナメントへ分かれる例</title>
+<style>text{font-family:system-ui,"Noto Sans JP",sans-serif;font-size:22px;fill:#172b3a} .small{font-size:18px} .line{stroke:#536879;stroke-width:2;fill:none}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#536879"/></marker></defs>
+<rect width="640" height="310" rx="12" fill="#fff"/>
+<text x="24" y="36">例: Stageは3つ / 進出元はどちらも予選</text><rect x="24" y="66" width="592" height="58" rx="8" fill="#e7f5ed" stroke="#91a7b8"/><text x="40" y="97">予選 (リーグ): A・B・C各4組</text><path d="M68 124 L68 224" class="line" marker-end="url(#arrow)"/><path d="M356 124 L356 224" class="line" marker-end="url(#arrow)"/><text x="92" y="166" class="small">LR: 各1位の3組</text><text x="380" y="196" class="small">LR: 各2・3位の6組</text><rect x="24" y="232" width="280" height="58" rx="8" fill="#e7f5ed" stroke="#91a7b8"/><text x="40" y="263">1位リーグ</text><rect x="328" y="232" width="288" height="58" rx="8" fill="#eaf3ff" stroke="#91a7b8"/><text x="344" y="263">下位トーナメント</text>
+</svg>
