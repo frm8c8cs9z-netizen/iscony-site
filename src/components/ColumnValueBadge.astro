@@ -1,0 +1,21 @@
+---
+import { Badge } from '@astrojs/starlight/components';
+
+interface Props {
+  method: 'free' | 'match' | 'choice';
+}
+const methods = {
+  free: { text: '自分で決める', variant: 'tip' },
+  match: { text: 'ほかと合わせる', variant: 'note' },
+  choice: { text: '決まった値から選ぶ', variant: 'caution' },
+} as const;
+const badge = methods[Astro.props.method];
+---
+<span class="column-value-badge"><Badge {...badge} /></span>
+
+<style>
+  .column-value-badge {
+    display: inline-block;
+    white-space: nowrap;
+  }
+</style>

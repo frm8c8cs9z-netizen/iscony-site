@@ -6,6 +6,8 @@ interface Props {
   /** File name within public/samples/. */
   sample: string;
   caption: string;
+  /** Optional readable sample name; defaults to a name derived from the file. */
+  sampleLabel?: string;
   /** Group IDs 1–8; omitted means all groups are shown normally. */
   highlight?: number[];
   /** Inclusive CSV row ranges; header (row 1) is always shown. */
@@ -13,8 +15,10 @@ interface Props {
   /** Mark columns empty across the entire CSV, regardless of row ranges. */
   markUnused?: boolean;
 }
-const { sample, caption, highlight, rowRanges, markUnused = true } = Astro.props;
+const { sample, caption, sampleLabel, highlight, rowRanges, markUnused = true } = Astro.props;
 if (!/^[\w-]+\.csv$/.test(sample)) throw new Error('Invalid sample file name');
+const caseNumber = /^case(\d+)-/.exec(sample)?.[1];
+const exampleLabel = sampleLabel ?? (caseNumber ? `ケース${caseNumber}のサンプルCSV` : sample);
 const rows = parseCsv(await readFile(new URL(`../../public/samples/${sample}`, import.meta.url), 'utf8'));
 const [headers, ...data] = rows;
 const columns = headers.map((name, index) => {
@@ -40,8 +44,8 @@ const dim = (id: number) => highlight !== undefined && !highlight.includes(id);
 const cellClass = (col: typeof columns[number]) => ({ unused: col.unused, muted: dim(col.group.id) });
 ---
 <figure class="sheet-view" data-sample={sample}>
-  <figcaption>{caption}</figcaption>
-  <p class="legend">1行目はCSVの見出しです。{markUnused && '灰色で「使わない列」と表示した列は、このCSVの全データ行が空欄です。'}表の中を横にスクロールできます。</p>
+  <figcaption><span class="example-label">例: {exampleLabel}</span>{caption}</figcaption>
+  <p class="legend">1行目はCSVの見出しです。{highlight?.length ? '色を濃く示した列: この節で説明している列。値はサンプルの例です。' : ''}{markUnused && '灰色で「使わない列」と表示した列は、このCSVの全データ行が空欄です(説明対象の列でも灰色になります)。'}表の中を横にスクロールできます。</p>
   <div class="scroll" tabindex="0" role="region" aria-label={`${caption} (横スクロール)`}>
     <table>
       <caption class="sr-only">{caption}</caption>
@@ -88,6 +92,7 @@ const cellClass = (col: typeof columns[number]) => ({ unused: col.unused, muted:
     --sheet-8: #e9eafa;
   }
   figcaption { font-weight: 700; }
+  .example-label { display: block; font-size: 0.85rem; font-weight: 400; margin-bottom: 0.25rem; }
   .legend { font-size: 0.85rem; margin: 0.5rem 0; }
   .scroll { width: 100%; max-width: 100%; overflow-x: auto; border: 1px solid var(--sheet-grid); border-radius: 0.25rem; }
   .scroll:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }

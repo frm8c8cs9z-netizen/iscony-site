@@ -1,0 +1,63 @@
+---
+import ColumnValueBadge from './ColumnValueBadge.astro';
+
+interface Props {
+  name: string;
+  method: 'free' | 'match' | 'choice';
+  required: string;
+  sample: string;
+}
+const { name, method, required, sample } = Astro.props;
+// Sample props retain the inline code notation used in the CSV guide.
+const sampleParts = sample.split('`');
+---
+<div class="column-card">
+  <div class="column-header">
+    <strong>{name}</strong>
+    <ColumnValueBadge method={method} />
+    <span class="required">{required}</span>
+  </div>
+  <div class="column-body"><slot /></div>
+  <p class="column-sample">サンプルでは: {sampleParts.map((part, index) =>
+    index % 2 ? <code>{part}</code> : part
+  )}</p>
+</div>
+
+<style>
+  .column-card {
+    min-width: 0;
+    margin-block: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg);
+    color: var(--sl-color-text);
+    overflow-wrap: anywhere;
+  }
+  .column-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.75rem;
+  }
+  .column-header > * {
+    margin: 0;
+  }
+  .column-header strong {
+    color: var(--sl-color-white);
+  }
+  .required {
+    font-size: var(--sl-text-sm);
+  }
+  .column-body {
+    margin-top: 0.75rem;
+  }
+  .column-body :global(p) {
+    margin-block: 0;
+  }
+  .column-sample {
+    margin-top: 0.75rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+</style>
