@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="800" viewBox="0 0 740 800" role="img" aria-labelledby="title desc">
+<title id="title">ケース4: 10組・開始回戦を指定のマッチコード</title>
+<desc id="desc">左から右へ勝ち上がる表。T1は3回戦から、T4・T5・T8は2回戦から出場。1回戦はT2対T3がM1、T6対T7がM2、T9対T10がM3。2回戦はM1の勝者対T4がM4、T5対M2の勝者がM5、T8対M3の勝者がM6。3回戦はT1対M4の勝者がM7、M5の勝者対M6の勝者がM8。決勝はM9。</desc>
+<style>text{font-family:system-ui,"Noto Sans JP",sans-serif;font-size:22px;fill:#172b3a}.small{font-size:18px}.note{font-size:16px}.m{stroke:#315f89;stroke-width:2;fill:none}.code{font-weight:700;text-anchor:middle}</style>
+<rect width="740" height="800" rx="12" fill="#fff"/>
+<g transform="translate(100 0)">
+<text x="-76" y="36">ケース4: 10組・開始回戦を指定</text>
+<text x="224" y="100" text-anchor="middle" class="small">1回戦</text>
+<text x="334" y="100" text-anchor="middle" class="small">2回戦</text>
+<text x="444" y="100" text-anchor="middle" class="small">3回戦</text>
+<text x="444" y="124" text-anchor="middle" class="note">(準決勝)</text>
+<text x="554" y="100" text-anchor="middle" class="small">決勝</text>
+<text x="-76" y="163" class="small">T1: 番号1</text>
+<text x="-76" y="186" class="note">開始回戦3 / CSV 2行目</text>
+<text x="-76" y="223" class="small">T2: 番号2</text>
+<text x="-76" y="246" class="note">開始回戦1 / CSV 3行目</text>
+<text x="-76" y="283" class="small">T3: 番号3</text>
+<text x="-76" y="306" class="note">開始回戦1 / CSV 4行目</text>
+<text x="-76" y="343" class="small">T4: 番号4</text>
+<text x="-76" y="366" class="note">開始回戦2 / CSV 5行目</text>
+<text x="-76" y="403" class="small">T5: 番号5</text>
+<text x="-76" y="426" class="note">開始回戦2 / CSV 6行目</text>
+<text x="-76" y="463" class="small">T6: 番号6</text>
+<text x="-76" y="486" class="note">開始回戦1 / CSV 7行目</text>
+<text x="-76" y="523" class="small">T7: 番号7</text>
+<text x="-76" y="546" class="note">開始回戦1 / CSV 8行目</text>
+<text x="-76" y="583" class="small">T8: 番号8</text>
+<text x="-76" y="606" class="note">開始回戦2 / CSV 9行目</text>
+<text x="-76" y="643" class="small">T9: 番号9</text>
+<text x="-76" y="666" class="note">開始回戦1 / CSV 10行目</text>
+<text x="-76" y="703" class="small">T10: 番号10</text>
+<text x="-76" y="726" class="note">開始回戦1 / CSV 11行目</text>
+<path d="M104 216 H224 V276 H104" class="m"/>
+<path d="M104 456 H224 V516 H104" class="m"/>
+<path d="M104 636 H224 V696 H104" class="m"/>
+<path d="M253 246 H334 V336 H104" class="m"/>
+<path d="M104 396 H334 V486 H253" class="m"/>
+<path d="M104 576 H334 V666 H253" class="m"/>
+<path d="M104 156 H444 V291 H363" class="m"/>
+<path d="M363 441 H444 V621 H363" class="m"/>
+<path d="M473 223.5 H554 V531 H473" class="m"/>
+<rect x="195" y="230" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="224" y="253" class="code">M1</text>
+<rect x="195" y="470" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="224" y="493" class="code">M2</text>
+<rect x="195" y="650" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="224" y="673" class="code">M3</text>
+<rect x="305" y="275" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="334" y="298" class="code">M4</text>
+<rect x="305" y="425" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="334" y="448" class="code">M5</text>
+<rect x="305" y="605" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="334" y="628" class="code">M6</text>
+<rect x="415" y="207.5" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="444" y="230.5" class="code">M7</text>
+<rect x="415" y="515" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="444" y="538" class="code">M8</text>
+<rect x="525" y="361.25" width="58" height="32" rx="7" style="fill:#eaf3ff" class="m"/>
+<text x="554" y="384.25" class="code">M9</text>
+<text x="-76" y="778" class="small">枠名・番号・開始回戦は、このケースの例です。</text>
+</g>
+</svg>

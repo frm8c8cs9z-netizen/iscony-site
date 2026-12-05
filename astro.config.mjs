@@ -60,6 +60,9 @@ export default defineConfig({
 								{ label: 'ケース1: 総当たりリーグだけ', slug: 'manual/csv/case1-league' },
 								{ label: 'ケース2: 予選リーグ → 決勝トーナメント', slug: 'manual/csv/case2-league-to-tournament' },
 								{ label: 'ケース3: トーナメントだけ(シードは自動)', slug: 'manual/csv/case3-tournament' },
+								{ label: 'ケース4: 開始回戦で形を決めるトーナメント', slug: 'manual/csv/case4-irregular-tournament' },
+								{ label: 'ケース5: 予選リーグから順位別リーグへ', slug: 'manual/csv/case5-league-to-league' },
+								{ label: 'ケース6: 本戦トーナメントから順位決定戦へ', slug: 'manual/csv/case6-tournament-to-tournament' },
 							],
 						},
 						{

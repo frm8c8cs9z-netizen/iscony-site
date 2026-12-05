@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="820" viewBox="0 0 720 820" role="img" aria-labelledby="title desc">
+<title id="title">ケース5: 予選3リーグから順位別の3リーグへ</title>
+<desc id="desc">予選StageのA・B・Cリーグは各3組。各リーグの同じ順位を、順位リーグStageの1位・2位・3位リーグに集めます。全9枠の進出元Stageは名前「予選」で指定します。</desc>
+<style>text{font-family:system-ui,"Noto Sans JP",sans-serif;font-size:20px;fill:#172b3a}.small{font-size:16px}.heading{font-weight:700}.line{stroke:#536879;stroke-width:2;fill:none}.code{font-weight:700;text-anchor:middle}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#536879"/></marker></defs>
+<rect width="720" height="820" rx="12" fill="#fff"/>
+<text x="24" y="36" class="heading">例: 予選 → 順位リーグ (どちらも形式L)</text>
+<text x="24" y="72" class="">予選Stage / CSV 2〜10行目</text>
+<rect x="24" y="94" width="216" height="152" rx="8" fill="#eaf3ff" stroke="#91a7b8"/>
+<text x="40" y="124" class="heading">Aリーグ</text>
+<text x="40" y="158" class="small">A1: 番号1</text>
+<text x="40" y="192" class="small">A2: 番号2</text>
+<text x="40" y="226" class="small">A3: 番号3</text>
+<rect x="252" y="94" width="216" height="152" rx="8" fill="#e7f5ed" stroke="#91a7b8"/>
+<text x="268" y="124" class="heading">Bリーグ</text>
+<text x="268" y="158" class="small">B1: 番号4</text>
+<text x="268" y="192" class="small">B2: 番号5</text>
+<text x="268" y="226" class="small">B3: 番号6</text>
+<rect x="480" y="94" width="216" height="152" rx="8" fill="#fff2df" stroke="#91a7b8"/>
+<text x="496" y="124" class="heading">Cリーグ</text>
+<text x="496" y="158" class="small">C1: 番号7</text>
+<text x="496" y="192" class="small">C2: 番号8</text>
+<text x="496" y="226" class="small">C3: 番号9</text>
+<path d="M360 246 V340" class="line" marker-end="url(#arrow)"/>
+<text x="390" y="280" class="small">リーグの順位(LR)</text>
+<text x="390" y="305" class="small">進出元の名前は「予選」</text>
+<text x="24" y="378" class="">順位リーグStage / CSV 11〜19行目</text>
+<rect x="24" y="400" width="672" height="110" rx="8" fill="#eaf3ff" stroke="#91a7b8"/>
+<text x="40" y="430" class="heading">1位リーグ (各リーグ1位の3組)</text>
+<text x="40" y="462" class="small">A1位 ← Aリーグ1位</text>
+<text x="40" y="488" class="small">CSV 11行目</text>
+<text x="256" y="462" class="small">B1位 ← Bリーグ1位</text>
+<text x="256" y="488" class="small">CSV 12行目</text>
+<text x="472" y="462" class="small">C1位 ← Cリーグ1位</text>
+<text x="472" y="488" class="small">CSV 13行目</text>
+<rect x="24" y="528" width="672" height="110" rx="8" fill="#e7f5ed" stroke="#91a7b8"/>
+<text x="40" y="558" class="heading">2位リーグ (各リーグ2位の3組)</text>
+<text x="40" y="590" class="small">A2位 ← Aリーグ2位</text>
+<text x="40" y="616" class="small">CSV 14行目</text>
+<text x="256" y="590" class="small">B2位 ← Bリーグ2位</text>
+<text x="256" y="616" class="small">CSV 15行目</text>
+<text x="472" y="590" class="small">C2位 ← Cリーグ2位</text>
+<text x="472" y="616" class="small">CSV 16行目</text>
+<rect x="24" y="656" width="672" height="110" rx="8" fill="#fff2df" stroke="#91a7b8"/>
+<text x="40" y="686" class="heading">3位リーグ (各リーグ3位の3組)</text>
+<text x="40" y="718" class="small">A3位 ← Aリーグ3位</text>
+<text x="40" y="744" class="small">CSV 17行目</text>
+<text x="256" y="718" class="small">B3位 ← Bリーグ3位</text>
+<text x="256" y="744" class="small">CSV 18行目</text>
+<text x="472" y="718" class="small">C3位 ← Cリーグ3位</text>
+<text x="472" y="744" class="small">CSV 19行目</text>
+<text x="24" y="806" class="small">各リーグは総当たりで3試合。予選9試合＋順位リーグ9試合です。</text>
+</svg>
