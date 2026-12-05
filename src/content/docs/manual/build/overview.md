@@ -42,4 +42,4 @@ Stageの枠を取り込むと、その枠から試合が作られます。試合
 - **Stage**: [Stageの考え方](/manual/build/stages/)で、枠と進出元のつなぎ方、いろいろな大会の形を説明します。
 - **試合進行**: [試合進行CSVの準備と取り込み](/manual/prepare/csv-import/#試合進行csv)、[日程・コート・試合順を確かめる](/manual/prepare/schedule/)。
 
-実際の取り込み操作は[CSVで大会の構成を取り込む](/manual/prepare/csv-import/)へ。列ごとの書き方は[Stage枠CSVの考え方](/manual/csv/stage-slots/)、具体的な例は[予選リーグだけ](/manual/csv/case1-league/)・[予選から決勝へ](/manual/csv/case2-league-to-tournament/)・[トーナメントだけ](/manual/csv/case3-tournament/)を参照してください。
+実際の取り込み操作は[CSVで大会の構成を取り込む](/manual/prepare/csv-import/)へ。列ごとの書き方は[Stage枠CSVの考え方](/manual/csv/stage-slots/)、具体的な例は[総当たりリーグだけ](/manual/csv/case1-league/)・[予選から決勝へ](/manual/csv/case2-league-to-tournament/)・[トーナメントだけ](/manual/csv/case3-tournament/)を参照してください。

@@ -47,11 +47,11 @@ Isconyでは、手元で決めた組み合わせを**Stage(ステージ)**とい
 
 以下の名前や組数、進出する順位は例です。手元の大会の形に近いものから見てみてください。
 
-### 予選リーグだけ
+### 総当たりリーグだけ
 
-![例: 1つの予選Stageに、4組ずつのAリーグとBリーグを置く形。](/diagrams/build/league.svg)
+![例: 1つのStage「リーグ戦」に、6組のリーグ「総当たり」を1つ置く形。](/diagrams/build/league.svg)
 
-1つのStageにリーグを並べ、名簿の番号で組を置きます。例は4組ずつの2リーグで、それぞれ総当たりをする形です。[ケース1: 予選リーグだけ](/manual/csv/case1-league/)に、図とCSVの対応を載せています。
+1つのStageにリーグを1つ作り、名簿の番号で組を置きます。例は6組の総当たりで15試合を行う形です。順位はリーグの成績で決まり、次のStageはありません。[ケース1: 総当たりリーグだけ](/manual/csv/case1-league/)に、図とCSVの対応を載せています。
 
 ### 予選リーグから決勝トーナメントへ
 
@@ -147,6 +147,6 @@ CSVの**「開始回戦」**のほか、取り込んだ構成を補うStageの�
 
 ## CSVへ書き写すときは
 
-大会の形と枠のつながりが決まったら、[Stage枠CSVの書き方](/manual/csv/stage-slots/)へ進んでください。列ごとの意味と、[リーグだけ](/manual/csv/case1-league/)・[予選から決勝へ](/manual/csv/case2-league-to-tournament/)・[トーナメントだけ](/manual/csv/case3-tournament/)のサンプルを用意しています。
+大会の形と枠のつながりが決まったら、[Stage枠CSVの書き方](/manual/csv/stage-slots/)へ進んでください。列ごとの意味と、[総当たりリーグだけ](/manual/csv/case1-league/)・[予選から決勝へ](/manual/csv/case2-league-to-tournament/)・[トーナメントだけ](/manual/csv/case3-tournament/)のサンプルを用意しています。
 
 取り込みの順番や操作、取り込み直しで置き換わる範囲は、[CSVで大会の構成を取り込む](/manual/prepare/csv-import/)を確認してください。
