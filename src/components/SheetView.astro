@@ -45,18 +45,24 @@ const cellClass = (col: typeof columns[number]) => ({ unused: col.unused, muted:
 ---
 <figure class="sheet-view" data-sample={sample}>
   <figcaption><span class="example-label">例: {exampleLabel}</span>{caption}</figcaption>
-  <p class="legend">1行目はCSVの見出しです。{highlight?.length ? '色を濃く示した列: この節で説明している列。値はサンプルの例です。' : ''}{markUnused && '灰色で「使わない列」と表示した列は、このCSVの全データ行が空欄です(説明対象の列でも灰色になります)。'}表の中を横にスクロールできます。</p>
+  <p class="legend">{[
+    '1行目はCSVの見出しです。',
+    highlight?.length ? '色を濃く示した列は、この節で説明している列です。値はサンプルの例です。' : '',
+    '(空欄)と書いたマスは、CSVでは何も入力しないマスです。「空欄」という文字を入れるわけではありません。',
+    markUnused ? '灰色で「全行空欄」と示した列は、このCSVのどの行にも値を入れない列です。列そのものは消さずに、見出しも残します。' : '',
+    '表の中を横にスクロールできます。',
+  ].join('')}</p>
   <div class="scroll" tabindex="0" role="region" aria-label={`${caption} (横スクロール)`}>
     <table>
       <caption class="sr-only">{caption}</caption>
       <thead>
         <tr class="bands"><td></td>{bands.map(({group, count}) => <th colspan={count} scope="colgroup" data-group={group.id} class:list={{ muted: dim(group.id) }}>{group.label}</th>)}</tr>
         <tr class="letters"><td></td>{columns.map((col) => <th scope="col" data-group={col.group.id} class:list={cellClass(col)}>{columnLetter(col.index)}</th>)}</tr>
-        <tr><th scope="row" class="row-number">1</th>{columns.map((col) => <th scope="col" data-group={col.group.id} class:list={cellClass(col)}>{col.name}{col.unused && <small>使わない列</small>}</th>)}</tr>
+        <tr><th scope="row" class="row-number">1</th>{columns.map((col) => <th scope="col" data-group={col.group.id} class:list={cellClass(col)}>{col.name}{col.unused && <small>全行空欄</small>}</th>)}</tr>
       </thead>
       <tbody>{visible.map((rowIndex) => rowIndex === null
         ? <tr class="omitted"><th scope="row">…</th><td colspan={headers.length}>… (行を省略)</td></tr>
-        : <tr data-csv-row={rowIndex + 1}><th scope="row" class="row-number">{rowIndex + 1}</th>{columns.map((col) => <td data-group={col.group.id} class:list={cellClass(col)}>{rows[rowIndex][col.index]}</td>)}</tr>
+        : <tr data-csv-row={rowIndex + 1}><th scope="row" class="row-number">{rowIndex + 1}</th>{columns.map((col) => <td data-group={col.group.id} class:list={cellClass(col)}>{rows[rowIndex][col.index] === '' ? <span class="empty-cell">(空欄)</span> : rows[rowIndex][col.index]}</td>)}</tr>
       )}</tbody>
     </table>
   </div>
@@ -64,6 +70,7 @@ const cellClass = (col: typeof columns[number]) => ({ unused: col.unused, muted:
 
 <style>
   .sheet-view {
+    --sheet-empty: #c1c5ce;
     --sheet-grid: var(--sl-color-gray-4);
     --sheet-ink: var(--sl-color-white);
     --sheet-base: var(--sl-color-bg);
@@ -82,6 +89,7 @@ const cellClass = (col: typeof columns[number]) => ({ unused: col.unused, muted:
     color: var(--sheet-ink);
   }
   :global([data-theme='light']) .sheet-view {
+    --sheet-empty: #606570;
     --sheet-1: #e2efff;
     --sheet-2: #e1f3e9;
     --sheet-3: #f0e7fb;
@@ -93,7 +101,7 @@ const cellClass = (col: typeof columns[number]) => ({ unused: col.unused, muted:
   }
   figcaption { font-weight: 700; }
   .example-label { display: block; font-size: 0.85rem; font-weight: 400; margin-bottom: 0.25rem; }
-  .legend { font-size: 0.85rem; margin: 0.5rem 0; }
+  .legend { font-size: 0.95rem; margin: 0.5rem 0; }
   .scroll { width: 100%; max-width: 100%; overflow-x: auto; border: 1px solid var(--sheet-grid); border-radius: 0.25rem; }
   .scroll:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
   table { display: table; width: max-content; min-width: 100%; border-collapse: collapse; margin: 0; font-size: 0.85rem; line-height: 1.5; }
@@ -110,6 +118,7 @@ const cellClass = (col: typeof columns[number]) => ({ unused: col.unused, muted:
   [data-group] { background: var(--group-color); }
   .muted { background: color-mix(in srgb, var(--group-color) 25%, var(--sheet-base)); color: color-mix(in srgb, var(--sheet-ink) 65%, var(--sheet-base)); }
   .unused { background: var(--sheet-unused); color: var(--sl-color-gray-2); }
+  .empty-cell { color: var(--sheet-empty); font-size: 0.8rem; font-style: normal; }
   small { display: block; font-weight: 400; font-size: 0.75rem; }
   .letters th, .row-number, .omitted th { text-align: center; }
   .row-number, .bands > td, .letters > td, .omitted th { background: var(--sheet-axis); }
