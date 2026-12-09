@@ -47,15 +47,19 @@ if (image) {
 	<div class="sl-flex stack">
 		<div class="sl-flex copy">
 			{showLogo && (
-				<div class="hero-video" data-promo>
-					<video
-						muted playsinline autoplay preload="auto"
-						data-src={`${import.meta.env.BASE_URL}videos/iscony-promo.mp4`}
-						poster={`${import.meta.env.BASE_URL}videos/iscony-promo-end.jpg`}
-						aria-label="Iscony(いすこに)の紹介動画。ちょんぼし いすこに。予選リーグ表、組合せ、試合進行表、結果の公開を順に紹介します。"
-					></video>
-					<img class="promo-poster" src={`${import.meta.env.BASE_URL}videos/iscony-promo-end.jpg`} width="1920" height="1080" alt="" aria-hidden="true" />
-					<button type="button" class="promo-replay">動画を再生</button>
+				<div class="promo-slot">
+					<div class="promo-backdrop" popover="manual" aria-hidden="true" hidden></div>
+					<div class="hero-video" popover="manual" data-promo>
+						<video
+							muted playsinline autoplay preload="auto"
+							data-src={`${import.meta.env.BASE_URL}videos/iscony-promo.mp4`}
+							poster={`${import.meta.env.BASE_URL}videos/iscony-promo-end.jpg`}
+							aria-label="Iscony(いすこに)の紹介動画。ちょんぼし いすこに。予選リーグ表、組合せ、試合進行表、結果の公開を順に紹介します。"
+						></video>
+						<img class="promo-poster" src={`${import.meta.env.BASE_URL}videos/iscony-promo-end.jpg`} width="1920" height="1080" alt="" aria-hidden="true" />
+						<button type="button" class="promo-replay">動画を再生</button>
+						<button type="button" class="promo-skip" hidden>スキップ</button>
+					</div>
 				</div>
 			)}
 			<h1 id={PAGE_TITLE_ID} data-page-title set:html={title} />
@@ -83,10 +87,102 @@ if (image) {
 
 	document.querySelectorAll<HTMLElement>('[data-promo]').forEach((container) => {
 		const video = container.querySelector('video')!;
-		const button = container.querySelector<HTMLButtonElement>('button')!;
+		const button = container.querySelector<HTMLButtonElement>('.promo-replay')!;
 		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 		let frameCallback: number | undefined;
 		let finished = false;
+		const skip = container.querySelector<HTMLButtonElement>('.promo-skip')!;
+		const backdrop = container.parentElement!.querySelector<HTMLElement>('.promo-backdrop')!;
+		const supportsPopover = typeof HTMLElement.prototype.showPopover === 'function';
+		let intro = false;
+		let settling = false;
+		let settleTimer: ReturnType<typeof setTimeout> | undefined;
+		let savedOverflow = '';
+		let savedOverflowPriority = '';
+
+		function finishIntro() {
+			if (!intro && !settling) return;
+			intro = false;
+			settling = false;
+			clearTimeout(settleTimer);
+			container.hidePopover();
+			backdrop.hidePopover();
+			container.classList.remove('promo-intro', 'promo-settling', 'promo-shrinking');
+			container.style.removeProperty('transform');
+			for (const property of ['--promo-left', '--promo-top', '--promo-width', '--promo-height']) {
+				container.style.removeProperty(property);
+			}
+			container.removeAttribute('role');
+			container.removeAttribute('aria-label');
+			container.removeAttribute('aria-modal');
+			backdrop.hidden = true;
+			backdrop.classList.remove('promo-fading');
+			skip.hidden = true;
+			document.documentElement.style.setProperty('overflow', savedOverflow, savedOverflowPriority);
+			button.hidden = false;
+			button.focus({ preventScroll: true });
+		}
+
+		function shrinkIntro() {
+			const viewport = container.getBoundingClientRect();
+			// Match the visible object-fit: contain image, including on portrait screens.
+			const width = Math.min(viewport.width, viewport.height * 16 / 9);
+			const height = width * 9 / 16;
+			const left = viewport.left + (viewport.width - width) / 2;
+			const top = viewport.top + (viewport.height - height) / 2;
+			// The slot keeps the destination geometry while the popover is in the top layer.
+			const to = container.parentElement!.getBoundingClientRect();
+			intro = false;
+			settling = true;
+			skip.hidden = true;
+			container.style.setProperty('--promo-left', `${to.left}px`);
+			container.style.setProperty('--promo-top', `${to.top}px`);
+			container.style.setProperty('--promo-width', `${to.width}px`);
+			container.style.setProperty('--promo-height', `${to.height}px`);
+			container.classList.remove('promo-intro');
+			container.classList.add('promo-settling');
+			container.style.transform = `translate(${left - to.left}px, ${top - to.top}px) scale(${width / to.width})`;
+			void container.offsetWidth;
+			container.classList.add('promo-shrinking');
+			container.style.transform = 'none';
+			backdrop.classList.add('promo-fading');
+			settleTimer = setTimeout(finishIntro, 800);
+		}
+
+		function beginIntro() {
+			intro = true;
+			savedOverflow = document.documentElement.style.getPropertyValue('overflow');
+			savedOverflowPriority = document.documentElement.style.getPropertyPriority('overflow');
+			document.documentElement.style.setProperty('overflow', 'hidden');
+			backdrop.hidden = false;
+			container.classList.add('promo-intro');
+			// Top-layer order follows showPopover() order; keep the white curtain below the video.
+			backdrop.showPopover();
+			container.showPopover();
+			container.setAttribute('role', 'dialog');
+			container.setAttribute('aria-label', 'Isconyの紹介動画');
+			container.setAttribute('aria-modal', 'true');
+			skip.hidden = false;
+			skip.focus({ preventScroll: true });
+		}
+
+		container.addEventListener('transitionend', (event) => {
+			if (settling && event.target === container && event.propertyName === 'transform') finishIntro();
+		});
+		window.addEventListener('resize', () => {
+			if (settling) finishIntro();
+		});
+		document.addEventListener('keydown', (event) => {
+			if (!intro && !settling) return;
+			if (event.key === 'Escape') {
+				event.preventDefault();
+				stopAtEnd();
+			} else if (event.key === 'Tab') {
+				event.preventDefault();
+				if (intro) skip.focus({ preventScroll: true });
+			}
+		});
+		skip.addEventListener('click', stopAtEnd);
 
 		function cancelFrame() {
 			if (frameCallback !== undefined) {
@@ -100,11 +196,13 @@ if (image) {
 			finished = true;
 			cancelFrame();
 			video.pause();
-			video.currentTime = STOP_TIME;
+			video.autoplay = false;
+			if (video.readyState >= 1) video.currentTime = STOP_TIME;
 			delete container.dataset.playing;
 			container.dataset.finished = '';
 			button.textContent = 'もう一度見る';
-			button.hidden = false;
+			if (intro) shrinkIntro();
+			else button.hidden = false;
 		}
 
 		function watchFrames() {
@@ -127,9 +225,11 @@ if (image) {
 				container.dataset.playing = '';
 				if ('requestVideoFrameCallback' in video) watchFrames();
 			} catch {
+				if (finished) return;
 				cancelFrame();
 				delete container.dataset.playing;
 				button.textContent = '動画を再生';
+				finishIntro();
 				button.hidden = false;
 			}
 		}
@@ -139,6 +239,13 @@ if (image) {
 				if (video.currentTime >= STOP_TIME) stopAtEnd();
 			});
 		}
+		video.addEventListener('loadedmetadata', () => {
+			// A skip can happen before the file has loaded enough to seek.
+			if (finished) {
+				video.pause();
+				video.currentTime = STOP_TIME;
+			}
+		});
 		video.addEventListener('ended', stopAtEnd);
 		button.addEventListener('click', play);
 
@@ -146,7 +253,17 @@ if (image) {
 		video.autoplay = !reducedMotion.matches;
 		video.muted = true;
 		video.src = video.dataset.src!;
-		if (!reducedMotion.matches) void play();
+		if (!reducedMotion.matches) {
+			let firstVisit = true;
+			try {
+				firstVisit = sessionStorage.getItem('iscony-promo-intro-shown') === null;
+				if (firstVisit) sessionStorage.setItem('iscony-promo-intro-shown', 'true');
+			} catch {
+				// Storage can be unavailable; the intro may run on each visit.
+			}
+			if (firstVisit && supportsPopover) beginIntro();
+			void play();
+		}
 	});
 </script>
 
@@ -183,16 +300,100 @@ if (image) {
 			max-width: 50ch;
 		}
 
-		.hero-video {
-			position: relative;
+		.promo-slot {
 			width: min(100%, 48rem);
 			max-width: 100%;
+			aspect-ratio: 16 / 9;
+		}
+
+		.hero-video {
+			/* Override popover UA defaults, including display:none when closed. */
+			display: block;
+			position: relative;
+			inset: auto;
+			margin: 0;
+			padding: 0;
+			width: 100%;
+			height: auto;
+			max-width: 100%;
+			max-height: none;
+			color: inherit;
 			aspect-ratio: 16 / 9;
 			overflow: hidden;
 			border: 1px solid var(--sl-color-gray-5);
 			border-radius: 0.75rem;
 			background: #fff;
+			transform-origin: top left;
 			box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 12%);
+		}
+
+		.promo-backdrop {
+			display: block;
+			position: fixed;
+			inset: 0;
+			margin: 0;
+			padding: 0;
+			border: 0;
+			width: 100%;
+			height: 100%;
+			max-width: none;
+			max-height: none;
+			overflow: hidden;
+			background: #fff;
+			opacity: 1;
+			transition: opacity 0.6s ease;
+		}
+
+		.promo-backdrop.promo-fading {
+			opacity: 0;
+		}
+
+		.hero-video::backdrop,
+		.promo-backdrop::backdrop {
+			background: transparent;
+		}
+
+		.hero-video.promo-intro:popover-open {
+			position: fixed;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			max-width: none;
+			aspect-ratio: auto;
+			border: 0;
+			border-radius: 0;
+			box-shadow: none;
+		}
+
+		.hero-video.promo-settling:popover-open {
+			position: fixed;
+			inset: auto;
+			left: var(--promo-left);
+			top: var(--promo-top);
+			width: var(--promo-width);
+			height: var(--promo-height);
+			max-width: none;
+			transform-origin: top left;
+			pointer-events: none;
+		}
+
+		.hero-video.promo-shrinking {
+			transition: transform 0.6s ease;
+		}
+
+		.promo-skip {
+			position: absolute;
+			top: max(1rem, env(safe-area-inset-top));
+			right: max(1rem, env(safe-area-inset-right));
+			min-width: 6rem;
+			min-height: 44px;
+			padding: 0.6rem 1rem;
+			border: 1px solid #555;
+			border-radius: 0.4rem;
+			background: #fff;
+			color: #222;
+			font: inherit;
+			cursor: pointer;
 		}
 
 		.hero-video video,
@@ -211,7 +412,9 @@ if (image) {
 
 		.hero-video[data-playing] .promo-poster,
 		.hero-video[data-finished] .promo-poster,
-		.promo-replay[hidden] {
+		.promo-replay[hidden],
+		.promo-skip[hidden],
+		.promo-backdrop[hidden] {
 			display: none;
 		}
 
@@ -229,6 +432,7 @@ if (image) {
 			cursor: pointer;
 		}
 
+		.promo-skip:focus-visible,
 		.promo-replay:focus-visible {
 			outline: 2px solid var(--sl-color-text-accent);
 			outline-offset: 3px;
