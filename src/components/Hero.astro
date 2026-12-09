@@ -1,8 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import { LinkButton } from '@astrojs/starlight/components';
-import logoLight from '../assets/iscony-logo-light.png';
-import logoDark from '../assets/iscony-logo-dark.png';
 
 // Starlight 0.34 does not export constants; keep its page-title anchor.
 const PAGE_TITLE_ID = '_top';
@@ -49,9 +47,15 @@ if (image) {
 	<div class="sl-flex stack">
 		<div class="sl-flex copy">
 			{showLogo && (
-				<div class="hero-logo">
-					<Image src={logoLight} width={640} height={255} alt="Iscony(いすこに) ちょんぼし いすこに。" class="dark:sl-hidden" loading="eager" />
-					<Image src={logoDark} width={640} height={255} alt="Iscony(いすこに) ちょんぼし いすこに。" class="light:sl-hidden" loading="eager" />
+				<div class="hero-video" data-promo>
+					<video
+						muted playsinline autoplay preload="auto"
+						data-src={`${import.meta.env.BASE_URL}videos/iscony-promo.mp4`}
+						poster={`${import.meta.env.BASE_URL}videos/iscony-promo-end.jpg`}
+						aria-label="Iscony(いすこに)の紹介動画。ちょんぼし いすこに。予選リーグ表、組合せ、試合進行表、結果の公開を順に紹介します。"
+					></video>
+					<img class="promo-poster" src={`${import.meta.env.BASE_URL}videos/iscony-promo-end.jpg`} width="1920" height="1080" alt="" aria-hidden="true" />
+					<button type="button" class="promo-replay">動画を再生</button>
 				</div>
 			)}
 			<h1 id={PAGE_TITLE_ID} data-page-title set:html={title} />
@@ -73,6 +77,78 @@ if (image) {
 		}
 	</div>
 </div>
+
+<script>
+	const STOP_TIME = 19.0;
+
+	document.querySelectorAll<HTMLElement>('[data-promo]').forEach((container) => {
+		const video = container.querySelector('video')!;
+		const button = container.querySelector<HTMLButtonElement>('button')!;
+		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+		let frameCallback: number | undefined;
+		let finished = false;
+
+		function cancelFrame() {
+			if (frameCallback !== undefined) {
+				video.cancelVideoFrameCallback(frameCallback);
+				frameCallback = undefined;
+			}
+		}
+
+		function stopAtEnd() {
+			if (finished) return;
+			finished = true;
+			cancelFrame();
+			video.pause();
+			video.currentTime = STOP_TIME;
+			delete container.dataset.playing;
+			container.dataset.finished = '';
+			button.textContent = 'もう一度見る';
+			button.hidden = false;
+		}
+
+		function watchFrames() {
+			frameCallback = video.requestVideoFrameCallback((_now, metadata) => {
+				frameCallback = undefined;
+				if (metadata.mediaTime >= STOP_TIME) stopAtEnd();
+				else if (!video.paused) watchFrames();
+			});
+		}
+
+		async function play() {
+			cancelFrame();
+			finished = false;
+			delete container.dataset.finished;
+			video.currentTime = 0;
+			button.hidden = true;
+			try {
+				await video.play();
+				if (finished) return;
+				container.dataset.playing = '';
+				if ('requestVideoFrameCallback' in video) watchFrames();
+			} catch {
+				cancelFrame();
+				delete container.dataset.playing;
+				button.textContent = '動画を再生';
+				button.hidden = false;
+			}
+		}
+
+		if (!('requestVideoFrameCallback' in video)) {
+			video.addEventListener('timeupdate', () => {
+				if (video.currentTime >= STOP_TIME) stopAtEnd();
+			});
+		}
+		video.addEventListener('ended', stopAtEnd);
+		button.addEventListener('click', play);
+
+		// Decide before assigning src so reduced-motion users never start autoplay.
+		video.autoplay = !reducedMotion.matches;
+		video.muted = true;
+		video.src = video.dataset.src!;
+		if (!reducedMotion.matches) void play();
+	});
+</script>
 
 <style>
 	@layer starlight.core {
@@ -107,15 +183,55 @@ if (image) {
 			max-width: 50ch;
 		}
 
-		.hero-logo {
-			width: min(100%, 30rem);
+		.hero-video {
+			position: relative;
+			width: min(100%, 48rem);
 			max-width: 100%;
+			aspect-ratio: 16 / 9;
+			overflow: hidden;
+			border: 1px solid var(--sl-color-gray-5);
+			border-radius: 0.75rem;
+			background: #fff;
+			box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 12%);
 		}
 
-		.hero-logo img {
+		.hero-video video,
+		.hero-video .promo-poster {
 			display: block;
 			width: 100%;
-			height: auto;
+			height: 100%;
+			object-fit: contain;
+		}
+
+		.promo-poster {
+			position: absolute;
+			inset: 0;
+			pointer-events: none;
+		}
+
+		.hero-video[data-playing] .promo-poster,
+		.hero-video[data-finished] .promo-poster,
+		.promo-replay[hidden] {
+			display: none;
+		}
+
+		.promo-replay {
+			position: absolute;
+			right: 0.75rem;
+			bottom: 0.75rem;
+			padding: 0.4rem 0.75rem;
+			border: 1px solid var(--sl-color-gray-4);
+			border-radius: 0.4rem;
+			background: var(--sl-color-bg);
+			color: var(--sl-color-white);
+			font: inherit;
+			font-size: var(--sl-text-sm);
+			cursor: pointer;
+		}
+
+		.promo-replay:focus-visible {
+			outline: 2px solid var(--sl-color-text-accent);
+			outline-offset: 3px;
 		}
 
 		h1 {
