@@ -182,7 +182,15 @@ if (image) {
 				if (intro) skip.focus({ preventScroll: true });
 			}
 		});
-		skip.addEventListener('click', stopAtEnd);
+		skip.addEventListener('click', (event) => {
+			event.stopPropagation();
+			stopAtEnd();
+		});
+		function skipIntro() {
+			if (intro) stopAtEnd();
+		}
+		container.addEventListener('click', skipIntro);
+		backdrop.addEventListener('click', skipIntro);
 
 		function cancelFrame() {
 			if (frameCallback !== undefined) {
@@ -346,6 +354,11 @@ if (image) {
 
 		.promo-backdrop.promo-fading {
 			opacity: 0;
+		}
+
+		.hero-video.promo-intro:popover-open,
+		.promo-backdrop:not(.promo-fading):popover-open {
+			cursor: pointer;
 		}
 
 		.hero-video::backdrop,
