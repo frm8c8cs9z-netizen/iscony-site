@@ -56,7 +56,9 @@ export default defineConfig({
 						{
 							label: 'CSVの書き方',
 							items: [
+								{ label: '参加者CSVの書き方', slug: 'manual/csv/participants' },
 								{ label: 'Stage枠CSVの考え方', slug: 'manual/csv/stage-slots' },
+								{ label: '試合進行CSVの書き方', slug: 'manual/csv/schedule' },
 								{ label: 'ケース1: 総当たりリーグだけ', slug: 'manual/csv/case1-league' },
 								{ label: 'ケース2: 予選リーグ → 決勝トーナメント', slug: 'manual/csv/case2-league-to-tournament' },
 								{ label: 'ケース3: トーナメントだけ(シードは自動)', slug: 'manual/csv/case3-tournament' },

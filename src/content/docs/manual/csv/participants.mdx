@@ -1,0 +1,90 @@
+---
+title: 参加者CSVの書き方
+description: 参加者の番号・選手名・所属を、1行1組でCSVに書く方法です。
+---
+
+import ColumnCard from '../../../../components/ColumnCard.astro';
+import ColumnValueBadge from '../../../../components/ColumnValueBadge.astro';
+import SheetView from '../../../../components/SheetView.astro';
+
+参加者CSVは、isconyに登録する名簿です。**1行 = 1組の参加者**として、番号・選手名・所属を書きます。1人だけの参加者も登録できます。
+
+<SheetView kind="participants" sample="guide-participants.csv" sampleLabel="参加者の書き方サンプル" caption="全12列・5組の名簿: ①〜④のまとまり" markUnused={false} />
+
+表のA〜Lは列記号、左端はCSVの行番号です。各節では説明するまとまりを強調します。カードの「サンプルでは」は記入例です。
+
+- <ColumnValueBadge method="free" /> 大会に合わせて自分で決める値です。各列の文字数や重複の決まりには合わせます。
+
+**任意の列は列ごと省略できます。** ケース別ページの参加者サンプルは、略称列を省いています。必須の列と「選手2」の列は見出しを残してください。
+
+## ① 誰か
+
+<SheetView kind="participants" sample="guide-participants.csv" sampleLabel="参加者の書き方サンプル" caption="① A〜B列: カテゴリと参加者の番号" highlight={[1]} markUnused={false} />
+
+<ColumnCard name="カテゴリ" method="free" required="必須(列・値)" sample="`練習・一般男子`">
+
+参加するカテゴリ名です。大会にない名前は自動で作られます。表記が違うと別カテゴリになるため、同じカテゴリは同じ書き方でそろえます。
+
+</ColumnCard>
+
+<ColumnCard name="番号" method="free" required="必須" sample="`1`〜`5`">
+
+カテゴリ内で重ならない参加者の番号です。数字以外も使え、20文字までです。重複すると取り込み全体がエラーになり、名簿は変わりません。[Stage枠CSV](/manual/csv/stage-slots/)で参加者を置くときや、[試合進行CSVの審判番号](/manual/csv/schedule/#-試合の設定)から、この番号で指定します。
+
+</ColumnCard>
+
+## ② 選手名
+
+<SheetView kind="participants" sample="guide-participants.csv" sampleLabel="参加者の書き方サンプル" caption="② C〜F列: 選手名と略称、1人だけの参加者" highlight={[2]} markUnused={false} />
+
+<ColumnCard name="選手1" method="free" required="必須" sample="`青葉 一郎`">
+
+1人目の選手名です。姓と名の間に空白を入れると、空欄の略称が自動で姓になります。
+
+</ColumnCard>
+
+<ColumnCard name="選手2" method="free" required="列は必要・値は空欄可" sample="`白浜 二郎`。6行目は空欄">
+
+2人目の選手名です。1人だけの参加者は空欄にし、選手2略称・選手2の所属も空欄にします。
+
+</ColumnCard>
+
+<ColumnCard name="選手1略称・選手2略称" method="free" required="任意" sample="3行目は `星森三`・`月丘四`。2行目は空欄">
+
+トーナメント表や進行表などで使う短い名前です。空欄なら、名前の最初の空白(全角も可)より前の部分を使います。空白がなければ名前全体です。たとえば「青葉 一郎」は「青葉」になります。選手2が空欄の行に選手2略称を入れるとエラーです。
+
+</ColumnCard>
+
+## ③ 所属(ペア共通)
+
+<SheetView kind="participants" sample="guide-participants.csv" sampleLabel="参加者の書き方サンプル" caption="③ G〜H列: 共通の所属と、区切って書く所属" highlight={[3]} rowRanges={[[2, 4]]} markUnused={false} />
+
+<ColumnCard name="所属1" method="free" required="任意" sample="`架空高校`、`架空高校・架空中央高校`">
+
+学校・クラブなどの正式名です。1つ書けばペア共通の所属になります。所属が違うときは「・」か「/」で区切り、前に選手1、後ろに選手2の所属を書きます。
+
+</ColumnCard>
+
+<ColumnCard name="所属2" method="free" required="任意" sample="`架空高`、`架空高・架空中央`">
+
+所属の略称です。[大会設定の「所属の表示」](/manual/prepare/settings-and-publish/#表示の設定)を「略称(所属2)」にしたときに表示され、空欄なら所属1を表示します。区切り方は所属1と同じです。
+
+</ColumnCard>
+
+## ④ 所属(選手ごと)
+
+<SheetView kind="participants" sample="guide-participants.csv" sampleLabel="参加者の書き方サンプル" caption="④ I〜L列: 選手ごとに所属を指定する例" highlight={[4]} rowRanges={[[5, 6]]} markUnused={false} />
+
+<ColumnCard name="選手1所属1・選手1所属2・選手2所属1・選手2所属2" method="free" required="任意" sample="5行目は `架空東クラブ`・`架空西クラブ`、略称は `架空東`・`架空西`">
+
+選手ごとに正式名(所属1)や略称(所属2)を指定します。入力した値はペア共通の所属1・所属2より優先され、空欄にはペア共通の値を使います。それでも選手2の所属が空欄で、選手1の分だけある場合は、選手2にも同じ値が入ります。選手2がいない行では、選手2の所属は空欄にします。
+
+</ColumnCard>
+
+## 保存と取り込み
+
+[参加者CSVのサンプルをダウンロード](/samples/guide-participants.csv)。名前・所属はすべて架空で、BOM付きUTF-8・LF改行です。Excelで編集したらCSVとして保存してください。番号に先頭の0を使う場合は、Excelが消していないかも確かめます。
+
+取り込む順番は **参加者CSV → Stage枠CSV → 試合進行CSV** です。この名簿サンプルは書き方の説明用で、ケース2の名簿とは別です。
+
+名簿を取り込み直すと、CSVに含まれるカテゴリ単位で作り直されます。一部の参加者だけの修正として取り込む前に、[名簿の取り込み直しとバックアップ](/manual/prepare/csv-import/#参加者csv)を確認してください。

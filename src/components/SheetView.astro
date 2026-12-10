@@ -1,6 +1,6 @@
 ---
 import { readFile } from 'node:fs/promises';
-import { slotGroups, parseCsv, columnLetter } from './sheet-data.mjs';
+import { slotGroups, participantGroups, scheduleGroups, parseCsv, columnLetter } from './sheet-data.mjs';
 
 interface Props {
   /** File name within public/samples/. */
@@ -8,26 +8,30 @@ interface Props {
   caption: string;
   /** Optional readable sample name; defaults to a name derived from the file. */
   sampleLabel?: string;
-  /** Group IDs 1–8; omitted means all groups are shown normally. */
+  /** Column group definition; defaults to Stage slots. */
+  kind?: 'stage-slots' | 'participants' | 'schedule';
+  /** Group IDs in the selected definition; omitted means all groups are shown normally. */
   highlight?: number[];
   /** Inclusive CSV row ranges; header (row 1) is always shown. */
   rowRanges?: [number, number][];
   /** Mark columns empty across the entire CSV, regardless of row ranges. */
   markUnused?: boolean;
 }
-const { sample, caption, sampleLabel, highlight, rowRanges, markUnused = true } = Astro.props;
+const { sample, caption, sampleLabel, highlight, rowRanges, kind = 'stage-slots', markUnused = true } = Astro.props;
+const groups = { 'stage-slots': slotGroups, participants: participantGroups, schedule: scheduleGroups }[kind];
+if (!groups) throw new Error(`Unknown CSV kind: ${kind}`);
 if (!/^[\w-]+\.csv$/.test(sample)) throw new Error('Invalid sample file name');
 const caseNumber = /^case(\d+)-/.exec(sample)?.[1];
 const exampleLabel = sampleLabel ?? (caseNumber ? `ケース${caseNumber}のサンプルCSV` : sample);
 const rows = parseCsv(await readFile(new URL(`../../public/samples/${sample}`, import.meta.url), 'utf8'));
 const [headers, ...data] = rows;
 const columns = headers.map((name, index) => {
-  const group = slotGroups.find((g) => g.columns.includes(name));
-  if (!group) throw new Error(`Unknown Stage slot column: ${name}`);
+  const group = groups.find((g) => g.columns.includes(name));
+  if (!group) throw new Error(`Unknown CSV column for ${kind}: ${name}`);
   return { name, index, group, unused: markUnused && data.every((row) => row[index] === '') };
 });
 // Derive contiguous bands from actual CSV order, even if that order changes.
-const bands: { group: typeof slotGroups[number]; count: number }[] = [];
+const bands: { group: typeof groups[number]; count: number }[] = [];
 for (const col of columns) {
   const last = bands.at(-1);
   if (last?.group.id === col.group.id) last.count++;

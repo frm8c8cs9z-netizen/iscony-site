@@ -10,6 +10,21 @@ export const slotGroups = [
   { id: 8, label: '⑧ 試合の設定', columns: ['ゲーム数', '開始回戦'] },
 ];
 
+export const participantGroups = [
+  { id: 1, label: '① 誰か', columns: ['カテゴリ', '番号'] },
+  { id: 2, label: '② 選手名', columns: ['選手1', '選手2', '選手1略称', '選手2略称'] },
+  { id: 3, label: '③ 所属(ペア共通)', columns: ['所属1', '所属2'] },
+  { id: 4, label: '④ 所属(選手ごと)', columns: ['選手1所属1', '選手1所属2', '選手2所属1', '選手2所属2'] },
+];
+
+export const scheduleGroups = [
+  { id: 1, label: '① いつ・どこで', columns: ['日程区分', 'コート', '順番'] },
+  { id: 2, label: '② どのStageか', columns: ['カテゴリ名', 'ステージコード', 'ステージ名'] },
+  { id: 3, label: '③ リーグの試合', columns: ['リーグ名', '枠1', '枠2'] },
+  { id: 4, label: '④ トーナメントの試合', columns: ['トーナメント名', 'マッチコード', '試合名'] },
+  { id: 5, label: '⑤ 試合の設定', columns: ['ゲーム数', '審判番号'] },
+];
+
 // CSV quoted fields may contain commas, escaped quotes and line breaks.
 export function parseCsv(source) {
   const input = source.replace(/^\uFEFF/, '');

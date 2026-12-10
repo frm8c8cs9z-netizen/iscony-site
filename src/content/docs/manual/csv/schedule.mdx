@@ -1,0 +1,125 @@
+---
+title: 試合進行CSVの書き方
+description: 登録済みの試合を、日程区分・コート・試合順に配置するCSVの書き方です。
+---
+
+import ColumnCard from '../../../../components/ColumnCard.astro';
+import ColumnValueBadge from '../../../../components/ColumnValueBadge.astro';
+import SheetView from '../../../../components/SheetView.astro';
+
+試合進行CSVは、isconyに登録済みの試合を進行表に配置するものです。**1行 = 1試合の配置**を書きます。リーグの行は「枠1・枠2」、トーナメントの行は「トーナメント名・マッチコード」で試合を指定します。使わない側の列は空欄です。
+
+下は[ケース2](/manual/csv/case2-league-to-tournament/)に合わせた例です。Stage(ステージ)は予選・決勝などの段階を指します。予選は `PRE` の3リーグで全18試合、決勝は `FIN` のトーナメントで実際の5試合です。
+
+<SheetView kind="schedule" sample="case2-schedule.csv" caption="全14列・23試合: ①〜⑤のまとまり" markUnused={false} />
+
+表のA〜Nは列記号、左端はCSVの行番号です。各節では説明するまとまりを強調します。カードの「サンプルでは」は記入例です。
+
+- <ColumnValueBadge method="free" /> 大会に合わせて自分で決める値です。整数や重複など、各列の決まりには合わせます。
+- <ColumnValueBadge method="match" /> 名簿やStage枠CSV、isconyが付けた値と同じにします。
+
+任意の列は列ごと省略できます。ただし、試合を特定するために必要な列は含めてください。この案内とサンプルでは「対戦回」「形式」列は書きません。
+
+## ① いつ・どこで
+
+<SheetView kind="schedule" sample="case2-schedule.csv" caption="① A〜C列: 日程区分・コート・試合順" highlight={[1]} rowRanges={[[2, 3], [8, 9], [20, 24]]} markUnused={false} />
+
+<ColumnCard name="日程区分" method="free" required="任意" sample="`1日目`">
+
+日程を分ける名前です。空欄なら「本日程」になります。大会になければ自動で作られます。
+
+</ColumnCard>
+
+<ColumnCard name="コート" method="free" required="必須" sample="`1コート`〜`3コート`">
+
+配置先のコート名です。大会になければ自動で作られます。
+
+</ColumnCard>
+
+<ColumnCard name="順番" method="free" required="必須" sample="各コートで `1` から。1コートは `9` まで">
+
+その日程区分内で、そのコートの何試合目かを1以上の整数で書きます。同じ日程区分・コート・順番の重複はエラーです。
+
+</ColumnCard>
+
+## ② どのStageか
+
+<SheetView kind="schedule" sample="case2-schedule.csv" caption="② D〜F列: 登録済みのカテゴリとStage" highlight={[2]} rowRanges={[[2, 3], [20, 21]]} markUnused={false} />
+
+<ColumnCard name="カテゴリ名" method="match" required="必須" sample="`練習2・一般男子`">
+
+登録済みのカテゴリ名と同じ値にします。参加者CSVでは「カテゴリ」という列名です。
+
+</ColumnCard>
+
+<ColumnCard name="ステージコード・ステージ名" method="match" required="任意(コード推奨)" sample="予選は `PRE`・`予選`、決勝は `FIN`・`決勝`">
+
+[Stage枠CSV](/manual/csv/stage-slots/)と同じ値にします。ステージコードを書く方法を推奨します。どちらも書かなくても、枠やトーナメントからStageが1つに決まれば取り込めますが、決まらないとエラーです。
+
+</ColumnCard>
+
+## ③ リーグの試合
+
+<SheetView kind="schedule" sample="case2-schedule.csv" caption="③ G〜I列: リーグと対戦する2枠" highlight={[3]} rowRanges={[[2, 7], [20, 20]]} markUnused={false} />
+
+<ColumnCard name="リーグ名" method="match" required="任意" sample="`Aリーグ`、`Bリーグ`、`Cリーグ`">
+
+枠を探す範囲を絞ります。Stage枠CSVと同じリーグ名にします。トーナメントの行は空欄です。
+
+</ColumnCard>
+
+<ColumnCard name="枠1・枠2" method="match" required="リーグの行で必須" sample="`A1` と `A2`">
+
+Stage枠CSVの「枠名」と同じ値です。参加者の番号ではありません。2枠は同じリーグに属する必要があります。トーナメントの行は空欄です。
+
+</ColumnCard>
+
+**対象にしたリーグは全試合を書きます。** 書き漏れがあると「未スケジュール」エラーになります。このサンプルは各4枠の総当たり6試合ずつで、Aリーグは2〜7行目、Bリーグは8〜13行目、Cリーグは14〜19行目です。
+
+## ④ トーナメントの試合
+
+<SheetView kind="schedule" sample="case2-schedule.csv" caption="④ J〜L列: 決勝の実試合M1〜M5" highlight={[4]} rowRanges={[[20, 24]]} markUnused={false} />
+
+<ColumnCard name="トーナメント名" method="match" required="同じStageに表が2つ以上あるときは必須" sample="`決勝トーナメント`">
+
+Stage枠CSVと同じ表の名前です。1つしかない場合も、書いておくと対象が分かりやすくなります。リーグの行は空欄です。
+
+</ColumnCard>
+
+<ColumnCard name="マッチコード" method="match" required="トーナメントの行で必須" sample="`M1`〜`M5`">
+
+isconyが実際の試合に付けた記号です。`S` で始まる内部通過(シードで試合をせず次へ進む箇所)は書けません。[マッチコードの調べ方](/manual/build/match-codes/)を確認してください。リーグの行は空欄です。
+
+</ColumnCard>
+
+<ColumnCard name="試合名" method="free" required="任意(トーナメントの行)" sample="M1は `①`、M2は `②`、M5は `決勝`">
+
+トーナメントの試合に表示する名前です。空欄なら今の名前のままです。試合名を変えても、指定に使うマッチコードは変わりません。
+
+</ColumnCard>
+
+ケース2の1回戦はM1・M2、準決勝はM3・M4、決勝はM5です。内部通過のS1・S2の行は作りません。
+
+## ⑤ 試合の設定
+
+<SheetView kind="schedule" sample="case2-schedule.csv" caption="⑤ M〜N列: ゲーム数と参加者番号による審判" highlight={[5]} rowRanges={[[2, 4], [20, 24]]} markUnused={false} />
+
+<ColumnCard name="ゲーム数" method="free" required="任意" sample="予選の一部は `5`、決勝M5は `7`。残りは空欄">
+
+変更する場合は1以上の整数を書きます。リーグ・トーナメントとも、空欄なら今の設定のままです。
+
+</ColumnCard>
+
+<ColumnCard name="審判番号" method="match" required="任意" sample="2行目のA1対A2には、番号 `3` を指定">
+
+その試合のカテゴリに登録された[参加者CSVの番号](/manual/csv/participants/#-誰か)です。空欄なら審判なしになります。その試合に出場する組は指定できません。順位・勝敗による審判は取り込み後に[画面で指定](/manual/prepare/schedule/#審判の指定)します。
+
+</ColumnCard>
+
+## 保存と取り込み
+
+[試合進行CSVをダウンロード(ケース2)](/samples/case2-schedule.csv)。BOM付きUTF-8・LF改行です。練習用の大会で、ケース2の[参加者CSV](/samples/case2-participants.csv) → [Stage枠CSV](/samples/case2-stage-slots.csv) → この試合進行CSVの順に取り込んでください。
+
+**同じ試合を2回書くとエラーです。** 対戦する枠の左右を入れ替えても、同じ試合になります。配置の重複や書き漏れを確認してから取り込みます。
+
+取り込み直すと、対象のリーグ・トーナメント表の配置と審判が置き換わります。既存の大会では[バックアップと配置・審判の取り込み直しの注意](/manual/prepare/csv-import/#試合進行csv)を先に確認してください。
