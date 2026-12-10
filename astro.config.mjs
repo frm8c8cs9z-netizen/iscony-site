@@ -6,8 +6,8 @@ export default defineConfig({
 	site: 'https://iscony.com',
 	integrations: [
 		starlight({
-			title: 'Iscony',
-			description: 'ソフトテニス大会の運営システム Iscony の紹介と使い方',
+			title: 'iscony',
+			description: 'ソフトテニス大会の運営システム iscony の紹介と使い方',
 			defaultLocale: 'root',
 			locales: {
 				root: { label: '日本語', lang: 'ja' },
@@ -20,14 +20,14 @@ export default defineConfig({
 					items: [
 						{ label: 'はじめに', slug: 'about/introduction' },
 						{ label: 'ご利用にあたって', slug: 'about/terms' },
-						{ label: 'Isconyでできること', slug: 'about/features' },
+						{ label: 'isconyでできること', slug: 'about/features' },
 					],
 				},
 				{
 					label: 'マニュアル',
 					items: [
 						{
-							label: 'Isconyの基本',
+							label: 'isconyの基本',
 							items: [
 								{ label: '基本の考え方', slug: 'manual/basics/concepts' },
 								{ label: '大会運営の流れ', slug: 'manual/basics/workflow' },

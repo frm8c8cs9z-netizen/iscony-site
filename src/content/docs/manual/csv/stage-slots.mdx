@@ -7,7 +7,7 @@ import ColumnCard from '../../../../components/ColumnCard.astro';
 import ColumnValueBadge from '../../../../components/ColumnValueBadge.astro';
 import SheetView from '../../../../components/SheetView.astro';
 
-手元の組み合わせ表をIsconyに伝えるのが、**Stage枠CSV**です。このページでは、列ごとに何を書くかを説明します。[Stage(ステージ)の考え方](/manual/build/stages/)と[大会の全体像](/manual/build/overview/)は、先にこちらを参照してください。
+手元の組み合わせ表をisconyに伝えるのが、**Stage枠CSV**です。このページでは、列ごとに何を書くかを説明します。[Stage(ステージ)の考え方](/manual/build/stages/)と[大会の全体像](/manual/build/overview/)は、先にこちらを参照してください。
 
 まず[参加者CSVで名簿を登録](/manual/prepare/csv-import/#参加者csv)し、その組をどの枠へ置くかを書きます。
 
@@ -24,7 +24,7 @@ CSVは**1行 = 1つの枠**で、試合ごとの行ではありません。「�
 列の「値の決め方」を、次の3種類の印で区別しています。
 
 - <ColumnValueBadge method="free" /> 大会に合わせて自由に付ける値です。文字数や重複など、各列の決まりには合わせます。
-- <ColumnValueBadge method="match" /> 参加者CSV、元のStage、Isconyが付けた値と同じにします。
+- <ColumnValueBadge method="match" /> 参加者CSV、元のStage、isconyが付けた値と同じにします。
 - <ColumnValueBadge method="choice" /> 書ける値が決まっています。説明にある値から選びます。
 
 各カードの「サンプルでは」は記入例です。名前や記号をそのまま使う必要はありません。
@@ -37,7 +37,7 @@ CSVは**1行 = 1つの枠**で、試合ごとの行ではありません。「�
 
 表のA〜Sは列記号、左端はCSVの行番号です。色と帯の①〜⑧でまとまりを示します。各節では説明するまとまりを強調し、ほかの列を薄くしています。見出しに「全行空欄」と書いた灰色の列は、そのCSVのどの行にも値を入れない列です。行を一部だけ表示した表でも、行番号は元のCSVのままです。
 
-Isconyの取り込み画面からダウンロードするひな形は、現在、列の順が一部このページと異なります(進出元の列)。列は名前で読み取るので、どちらの並びでも取り込めます。
+isconyの取り込み画面からダウンロードするひな形は、現在、列の順が一部このページと異なります(進出元の列)。列は名前で読み取るので、どちらの並びでも取り込めます。
 
 カードの1行目には、全行で必須か、どの使い方で必要か、省略できるかを示しています。使わない列も見出しを残し、中身を空欄にします。
 
@@ -189,7 +189,7 @@ Isconyの取り込み画面からダウンロードするひな形は、現在�
 
 <ColumnCard name={"進出元マッチコード"} method={"match"} required={"TRで必須"} sample={"今回のサンプルでは使いません"}>
 
-Isconyが付けた[マッチコード](/manual/build/match-codes/)。枠名や参加者番号ではありません。
+isconyが付けた[マッチコード](/manual/build/match-codes/)。枠名や参加者番号ではありません。
 
 </ColumnCard>
 
@@ -201,7 +201,7 @@ Isconyが付けた[マッチコード](/manual/build/match-codes/)。枠名や�
 
 ### 試合に付くマッチコード
 
-トーナメントの試合には、Isconyが `M1`、`M2`…のマッチコードを付けます。進出元TRと試合進行CSVで使います。番号の付き方は[トーナメントのマッチコード](/manual/build/match-codes/)で説明しています。
+トーナメントの試合には、isconyが `M1`、`M2`…のマッチコードを付けます。進出元TRと試合進行CSVで使います。番号の付き方は[トーナメントのマッチコード](/manual/build/match-codes/)で説明しています。
 
 今回のケース2では、1回戦の実際の対戦2試合が `M1`・`M2`、準決勝が `M3`・`M4`、決勝が `M5` です。
 
@@ -231,7 +231,7 @@ Isconyが付けた[マッチコード](/manual/build/match-codes/)。枠名や�
 
 **シードになる位置は「表示順」から決まり、参加者の番号の大小や強さで決まるものではありません。** 6組なら表示順1・6、10組なら1・4・5・6・7・10です。出場する組は表示順で上から並び、その間に自動で空き枠が入ります。空き枠のCSV行は作りません。
 
-自動配置を手元の組み合わせ表と照らし、各枠の番号・進出元を入れてください。Isconyが対戦相手を抽選するわけではありません。具体的な形は[ケース2](/manual/csv/case2-league-to-tournament/)と[ケース3](/manual/csv/case3-tournament/)の図で確かめられます。
+自動配置を手元の組み合わせ表と照らし、各枠の番号・進出元を入れてください。isconyが対戦相手を抽選するわけではありません。具体的な形は[ケース2](/manual/csv/case2-league-to-tournament/)と[ケース3](/manual/csv/case3-tournament/)の図で確かめられます。
 
 開始回戦を指定して形を作る方法もあります。その場合は全行への指定、1回戦から出る組の存在、各組が使う幅 `2^(開始回戦-1)` の合計が2の累乗で512枠以下になること、配置位置の整合が必要です。開始回戦の考え方と例は、[Stageの考え方の「シードの位置を自分で決める(開始回戦)」](/manual/build/stages/#シードの位置を自分で決める開始回戦)と[トーナメントのマッチコードの図3](/manual/build/match-codes/#図3-開始回戦を指定した10組)を参照してください。
 
